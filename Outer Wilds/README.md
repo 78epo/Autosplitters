@@ -52,7 +52,7 @@ If you do not find what you need here do not hesitate to contact me, it would ev
 #### __IF YOU GOT AN ERROR MESSAGE:__<br>
 
 * The scanning process runs for a set amount of time before giving up and displaying this error, if your game takes a very long time to launch try opening it before you launch Livesplit (and be careful not to let the game run in the background right after launching it).<br>
-* A new update or a mod being installed can impact the autosplitter, if you have used mods in the past can try to verify your game files. That being said this autosplitter aims to be compatible with every mod, so please share a list of the mods you had installed if you find that this was the issue.<br>
+* A new update or a mod being installed can impact the autosplitter, if you have used mods in the past you can try to verify your game files. That being said this autosplitter aims to be compatible with every mod, so please share a list of the mods you had installed if you find that this was the issue.<br>
 Here is how to verify your files on STEAM:<br>
    * <sub>In your game list right click on Outer Wilds -> Click on "Properties..." -> Click on "Local Files" -> Click on "Verify integrity of game files".<br>Launch the game through the mod manager when you want to play with them again.</sub><br>
 

@@ -30,8 +30,8 @@ startup {
 		print("Timing Method Changed!");
 	}
 
-	vars.name = "Outer Wilds Autosplitter 1.3.0b";
-	vars.ver = new string[] {"1.0.7", "1.1.10+", "1.1.12", "1.1.13+", "1.1.15"};
+	vars.name = "Outer Wilds Autosplitter 1.3.0c";
+	vars.ver = new string[] {"1.0.7", "1.1.10+", "1.1.12", "1.1.13+", "1.1.15+"};
 	vars.timer = new TimerModel { CurrentState = timer };
 	vars.startupTime = DateTime.Now;
 	vars.debug = false;//Skip parts of the program, useful to test things
@@ -41,8 +41,6 @@ startup {
 
 	vars.load = false;
 	vars.menu = false;
-	vars.loop = 0;
-	vars.warpCoreLoop = -1;
 
 	vars.path = "";
 	vars.Save = "";
@@ -62,6 +60,7 @@ startup {
 		{ "_warpCore", false },
 		{ "_exitWarp", false },
 		{ "_dBramble", false },
+		{ "_dBrambleNest", false },
 		{ "_dBrambleVessel", false },
 		{ "_qMoonIn", false },
 		{ "_vesselWarp", false }
@@ -236,6 +235,7 @@ startup {
 		vars.createSetting("_warpCore", "Grab the warp core", "", false);
 		vars.createSetting("_exitWarp", "Exit the ATP", "Use any warp pad while holding the warp core", true);
 		vars.createSetting("_dBramble", "Enter Dark Bramble", "", false);
+		vars.createSetting("_dBrambleNest", "Enter the Anglerfish red seed in Dark Bramble", "", false);
 		vars.createSetting("_dBrambleVessel", "Enter the vessel node in Dark Bramble", "", true);
 		vars.createSetting("_qMoonIn", "Enter the Quantum Moon", "", false);
 		vars.createSetting("_vesselWarp", "Warp to the Eye", "", true);
@@ -392,6 +392,8 @@ init {
 	//Epic  1.1.14.768	24FEAE80D912656ACA721E7729D03554 (?)
 	//Steam 1.1.15.1018	F31F5C33D045B8A3F2975702D3B77CAF
 	//Epic	1.1.15		24FEAE80D912656ACA721E7729D03554 (?)
+    //Steam 1.1.16.1372 4321D55C0556956423ED995D59733F6C
+    //Epic  1.1.16      24FEAE80D912656ACA721E7729D03554 (?)
 
 	if (MD5Hash == "CFF646D642E49E06FBE02DACAA7747E0" || MD5Hash == "D2EBA93197CB5DBAAF23748E3657352F")
 		version = vars.ver[0];
@@ -401,7 +403,7 @@ init {
 		version = vars.ver[2];
 	else if (MD5Hash == "5FFEDBC8FB33E5CE47CC9D6DE40E4A08" || MD5Hash == "6F588ABC1E5E91668DE657CFB86FA169" || MD5Hash == "7D64EC17914879EB2541002E4105C1F7")
 		version = vars.ver[3];
-    else if (MD5Hash == "24FEAE80D912656ACA721E7729D03554" || MD5Hash == "F31F5C33D045B8A3F2975702D3B77CAF")
+    else if (MD5Hash == "24FEAE80D912656ACA721E7729D03554" || MD5Hash == "F31F5C33D045B8A3F2975702D3B77CAF" || MD5Hash == "4321D55C0556956423ED995D59733F6C")
         version = vars.ver[4];
 	else
 		version = "unknown";
@@ -576,14 +578,15 @@ init {
 			//---
 			//Locator - 0x28 _toolModeSwapper - 0x40 _itemCarryTool - 0x98 _heldItem - 0x7C _type
 			vars.heldItem = new MemoryWatcher<int>(new DeepPointer(Locator + 0x28, 0x40, 0x98, 0x7C));// 2 = WarpCore (not broken)
-			//Locator - 0x28 _toolModeSwapper - 0x40 _itemCarryTool - 0xC0 _promptState
-			vars.promptItem = new MemoryWatcher<int>(new DeepPointer(Locator + 0x28, 0x40, 0xC0));
 			//---
 			//Locator - 0xB8 _playerSectorDetector - 0x54 _inBrambleDimension
 			vars.inBrambleDimension = new MemoryWatcher<bool>(new DeepPointer(Locator + 0xB8, 0x54));
 			//Locator - 0xB8 _playerSectorDetector - 0x55 _inVesselDimension
 			vars.inVesselDimension = new MemoryWatcher<bool>(new DeepPointer(Locator + 0xB8, 0x55));
-			if (version == "1.1.13+" || version == "1.1.15") {
+			if (version == "1.1.13+" || version == "1.1.15+") {
+				//Locator - 0xF0 _markerManager - 0x40 _playerwarpdetector - 0x28 _shipFogDetector - 0x60 _name
+				vars.brambleNode = new MemoryWatcher<int>(new DeepPointer(Locator + 0xF0, 0x40, 0x28, 0x60));// 3 = AnglerNest = We're in the red seed
+				//---
 				//Locator - 0xD0 _audioMixer - 0xD2 _isSleepingAtCampfire
 				vars.isSleepingAtCampfire = new MemoryWatcher<bool>(new DeepPointer(Locator + 0xD0, 0xD2));
 				//---
@@ -596,8 +599,11 @@ init {
 				vars.isRealityShatterEffectComplete = new MemoryWatcher<bool>(new DeepPointer(Locator + 0x158, 0x40, 0x145));
 				//---
 				//Locator - 0x230 _quantumMoon - 0x15C _isPlayerInside
-				vars.inQuantumMoon = new MemoryWatcher<bool>(new DeepPointer(Locator + 0x230 + (version == "1.1.15" ? 0x8 : 0x0), 0x15C));//0x238 instead of 0x230 in 1.1.15
+				vars.inQuantumMoon = new MemoryWatcher<bool>(new DeepPointer(Locator + 0x230 + (version == "1.1.15+" ? 0x8 : 0x0), 0x15C));//0x238 instead of 0x230 in 1.1.15
 			} else {
+				//Locator - 0xF0 _markerManager - 0x40 _playerwarpdetector - 0x80 _shipFogDetector - 0x28 _outerWarpVolume - 0x60 _name
+				vars.brambleNode = new MemoryWatcher<int>(new DeepPointer(Locator + 0xF0, 0x40, 0x80, 0x28, 0x60));
+				//---
 				//Locator - 0xD0 _audioMixer - 0xCA _isSleepingAtCampfire
 				vars.isSleepingAtCampfire = new MemoryWatcher<bool>(new DeepPointer(Locator + 0xD0, 0xCA));
 				//---
@@ -649,8 +655,6 @@ init {
 			//---
 			//Locator - 0x28 _toolModeSwapper - 0x40 _itemCarryTool - 0x80 _heldItem - 0x64 _type
 			vars.heldItem = new MemoryWatcher<int>(new DeepPointer(Locator + 0x28, 0x40, 0x80, 0x64));// 2 = WarpCore (not broken)
-			//Locator - 0x28 _toolModeSwapper - 0x40 _itemCarryTool - 0xA8 _promptState
-			vars.promptItem = new MemoryWatcher<int>(new DeepPointer(Locator + 0x28, 0x40, 0xA8));
 			//---
 			//Locator - 0xB0 _playerSectorDetector - 0x54 _inBrambleDimension
 			vars.inBrambleDimension = new MemoryWatcher<bool>(new DeepPointer(Locator + 0xB0, 0x54));
@@ -681,7 +685,10 @@ init {
 			vars.exitingDream = new MemoryWatcher<bool>(new DeepPointer(IntPtr.Zero));
 			vars.insideDream = new MemoryWatcher<bool>(new DeepPointer(IntPtr.Zero));
 			vars.dreamLocation = new MemoryWatcher<int>(new DeepPointer(IntPtr.Zero));
+			vars.brambleNode = new MemoryWatcher<int>(new DeepPointer(IntPtr.Zero));
 		}
+		//_heldItem is null when nothing is held, so the autosplitter can't read anymore and holds the last value. With this the value gets updated properly
+		vars.heldItem.FailAction = MemoryWatcher.ReadFailAction.SetZeroOrNull;
 
 		//OW_TIME_______________________________________________________________________________________________________
 		//OW_Time 0x0 s_pauseFlags (bool[7])
@@ -708,7 +715,7 @@ init {
 			vars.fixedTimestep,
 			vars.sceneC, vars.scene, vars.fadeT, vars.allowAsync,
 			vars.isWearingSuit,
-			vars.inWarpField, vars.heldItem, vars.promptItem,
+			vars.inWarpField, vars.heldItem,
 			vars.inBrambleDimension, vars.inVesselDimension,
 			vars.inQuantumMoon,
 			vars.eyeState, vars.eyeInitialized,
@@ -717,7 +724,8 @@ init {
 			vars.isRealityShatterEffectComplete,
 			vars.playerInsideCloak, vars.playerInsideRingWorld,
 			vars.insideDream, vars.exitingDream, vars.dreamLocation,
-			vars.nameLength, vars.pathLength
+			vars.nameLength, vars.pathLength,
+			vars.brambleNode
 		};
 		vars.watchers.UpdateAll(game);
 		if (vars.fixedTimestep.Current != vars.frame)
@@ -792,10 +800,8 @@ update {
 		vars.load = false;
 	if (!vars.menu && vars.loadCompare(0, 1, -1, 1, true))
 		vars.menu = true;
-	else if(vars.menu && ((vars.pauseSleeping.Old && !vars.pauseSleeping.Current) || (vars.loadCompare(3, 0, 3, 1, true)))) {
+	else if(vars.menu && ((vars.pauseSleeping.Old && !vars.pauseSleeping.Current) || (vars.loadCompare(3, 0, 3, 1, true))))
 		vars.menu = false;
-		vars.loop++;
-	}
 	else if(vars.loadCompare(2, 0, 2, 0, true) || vars.loadCompare(0, 3, 2, 2, false))
 		vars.load = !vars.menu;
 	else if( vars.loadCompare(0, 2, 1, 1, false) ||  vars.loadCompare(0, 3, 1, 1, true ) )
@@ -852,11 +858,10 @@ onReset {
 		vars.splits["_exitWarp"] = false;
 		vars.splits["_warpCore"] = false;
 		vars.splits["_dBramble"] = false;
+		vars.splits["_dBrambleNest"] = false;
 		vars.splits["_dBrambleVessel"] = false;
 		vars.splits["_qMoonIn"] = false;
 		vars.splits["_vesselWarp"] = false;
-		vars.loop = 0;
-		vars.warpCoreLoop = -1;
 		vars.anythingToSplit = false;
 	}
 }
@@ -946,23 +951,24 @@ split {
 			vars.splits["_wearSuit"] = true;
 			return true;
 		}
-		else if (vars.inWarpField.Current && !vars.inWarpField.Old && !vars.splits["_warpCore"]) {
-			vars.warpCoreLoop = vars.loop;
-			if (!vars.splits["_firstWarp"]) {
-				vars.splits["_firstWarp"] = true;
-				return (settings["_firstWarp"]);
-			}
+		else if (!vars.splits["_firstWarp"] && vars.inWarpField.Current && !vars.inWarpField.Old) {
+			vars.splits["_firstWarp"] = true;
+			return (settings["_firstWarp"]);
 		}
-		else if (!vars.splits["_warpCore"] && ((vars.heldItem.Current == 2 && vars.promptItem.Old == 3 && vars.promptItem.Current > 3) || ((vars.heldItem.Current == 2 && vars.promptItem.Old < 4 && vars.promptItem.Current == 4))) && vars.warpCoreLoop == vars.loop) {
+		else if (!vars.splits["_warpCore"] && vars.splits["_firstWarp"] && vars.heldItem.Current == 2 && vars.heldItem.Old != 2) {
 			vars.splits["_warpCore"] = true;
 			return (settings["_warpCore"]);
 		}
-		else if (settings["_exitWarp"] && !vars.splits["_exitWarp"] && !vars.inWarpField.Current && vars.inWarpField.Old && vars.splits["_warpCore"] && vars.warpCoreLoop == vars.loop) {
+		else if (!vars.splits["_exitWarp"] && vars.splits["_warpCore"] && !vars.inWarpField.Current && vars.inWarpField.Old && vars.heldItem.Current == 2) {
 			vars.splits["_exitWarp"] = true;
-			return true;
+			return (settings["_exitWarp"]);
 		}
 		else if (settings["_dBramble"] && !vars.splits["_dBramble"] && vars.inBrambleDimension.Current && !vars.inBrambleDimension.Old) {
 			vars.splits["_dBramble"] = true;
+			return true;
+		}
+		else if (settings["_dBrambleNest"] && !vars.splits["_dBrambleNest"] && vars.brambleNode.Current == 3 && vars.brambleNode.Old != 3) {
+			vars.splits["_dBrambleNest"] = true;
 			return true;
 		}
 		else if (settings["_dBrambleVessel"] && !vars.splits["_dBrambleVessel"] && vars.inVesselDimension.Current && !vars.inVesselDimension.Old) {
