@@ -1,5 +1,5 @@
 Condition; FLEW_TO_SS;                              Alpha pilot achievement (Fly to the Sun Station)
-Condition; THERE_IS_BUT_VOID;                       Die hard achievement (1000 damages healed)
+Condition; THERE_IS_BUT_VOID;                       You tried achievement (1.1.15 and after) | Die hard achievement (Before 1.1.15)
 Condition; DESTROYED_TIMELINE_LAST_SAVE;            Destroyed Timeline (can be triggered multiple times)
 Condition; GAME_OVER_LAST_SAVE;                     Triggered game over
 ----------------------------------------------------------------------------------------------------
@@ -40,7 +40,7 @@ Fact; TT_TIME_LOOP_DEVICE_X5;Ash Twin;Ash Twin Project; Nomai computer (near the
 Fact; CT_CHERT_X1               ;Ember Twin;Chert's Camp           ; Talk to Chert
 Fact; CT_CHERT_X2               ;Ember Twin;Chert's Camp           ; Talk to Chert in state 1 or 2 (Chipper or Nervous)
 Fact; CT_CHERT_X3               ;Ember Twin;Chert's Camp           ; Talk to Chert in state 3 (Panicked)
-Fact; CT_CHERT_X4               ;Ember Twin;Chert's Camp           ; Talk to Chert in state 3 (Panicked) and ask Why are the stars dying?
+Fact; CT_CHERT_X4               ;Ember Twin;Chert's Camp           ; Talk to Chert in state 3 (Panicked) and ask "Why are the stars dying?"
 Fact; CT_CHERT_X5               ;Ember Twin;Chert's Camp           ; Talk to Chert in state 4 (Catatonia)
 Fact; CT_QUANTUM_MOON_LOCATOR_X2;Ember Twin;Quantum Moon Locator   ; Scroll (in wall) - Read 3rd node (left, down)
 Fact; CT_QUANTUM_MOON_LOCATOR_X1;Ember Twin;Quantum Moon Locator   ; Scroll (near campfire) - Read 1st node
@@ -92,7 +92,7 @@ Fact; TM_EYE_LOCATOR_X1     ;Timber Hearth;Attlerock    ; Eye signal locator scr
 Fact; TM_EYE_LOCATOR_X2     ;Timber Hearth;Attlerock    ; Eye signal locator scroll (in wall) - Read 2nd node
 
 Fact; BH_RIEBECK_X1                 ;Brittle Hollow;Riebeck's camp              ; Talk to Riebeck
-Fact; BH_RIEBECK_X2                 ;Brittle Hollow;Riebeck's camp              ; Talk to Riebeck and ask "What are you doing here" (3rd option)
+Fact; BH_RIEBECK_X2                 ;Brittle Hollow;Riebeck's camp              ; Talk to Riebeck and ask "What are you doing here?" (3rd option)
 Fact; BH_GRAVITY_CANNON_X1          ;Brittle Hollow;Gravity Cannon              ; Activate the gravity cannon
 Fact; BH_GRAVITY_CANNON_X2          ;Brittle Hollow;Gravity Cannon              ; Recall Solanum's shuttle
 Fact; QM_SHUTTLE_X1                 ;Brittle Hollow;Gravity Cannon              ; Recording in shuttle - Read page 2
@@ -108,7 +108,7 @@ Fact; BH_ESCAPE_POD_X2              ;Brittle Hollow;Escape Pod                  
 Fact; BH_OLD_SETTLEMENT_X1          ;Brittle Hollow;Old Settlement              ; Entry Rock - Read 2nd node
 Fact; BH_OLD_SETTLEMENT_X4          ;Brittle Hollow;Old Settlement              ; Back Wall - Read 1st node
 Fact; BH_OLD_SETTLEMENT_X2          ;Brittle Hollow;Old Settlement              ; Eye Building - Read 1st node
-Fact; BH_OLD_SETTLEMENT_X3          ;Brittle Hollow;Old Settlement              ; Eye Building - Read 2nd node(up)
+Fact; BH_OLD_SETTLEMENT_X3          ;Brittle Hollow;Old Settlement              ; Eye Building - Read 2nd node (up)
 Fact; BH_MURAL_1_X1                 ;Brittle Hollow;Old Settlement              ; Under Eye Building - Look at left mural
 Fact; BH_MURAL_2_X1                 ;Brittle Hollow;Old Settlement              ; Under Eye Building - Look at middle mural
 Fact; BH_MURAL_3_X1                 ;Brittle Hollow;Old Settlement              ; Under Eye Building - Look at right mural
@@ -142,7 +142,7 @@ Fact; VM_VOLCANO_X2                 ;Brittle Hollow;Hollow's Lantern            
 Fact; VM_VOLCANO_X3                 ;Brittle Hollow;Hollow's Lantern            ; Wall - Read 6th node (right)
 
 Fact; GD_OCEAN_X1               ;Giant's Deep; Reach below the current
-Fact; GD_OCEAN_X2               ;Giant's Deep; Reach below the electic barrier
+Fact; GD_OCEAN_X2               ;Giant's Deep; Reach below the electric barrier
 Fact; GD_GABBRO_ISLAND_X0       ;Giant's Deep;Gabbro's Island           ; Talk to Gabbro
 Fact; GD_GABBRO_ISLAND_X1       ;Giant's Deep;Gabbro's Island           ; Talk to Gabbro loop 1+
 Fact; GD_GABBRO_ISLAND_X2       ;Giant's Deep;Gabbro's Island           ; Talk to Gabbro loop 2+
@@ -156,10 +156,10 @@ Fact; GD_STATUE_ISLAND_X2       ;Giant's Deep;Statue Island             ; Outsid
 Fact; GD_STATUE_WORKSHOP_X1     ;Giant's Deep;Statue Island             ; Recording - Read page 2/6
 Fact; GD_STATUE_WORKSHOP_X2     ;Giant's Deep;Statue Island             ; Recording - Read page 6/6
 Fact; GD_STATUE_WORKSHOP_X3     ;Giant's Deep;Statue Island             ; Ash Twin Stone - Read 3rd node
-Fact; GD_QUANTUM_TOWER_X1       ;Giant's Deep;Tower of Quantum Trials   ; Read the welcome Sign before funnel
-Fact; GD_QUANTUM_TOWER_X2       ;Giant's Deep;Tower of Quantum Trials   ; Read Sign of the 2nd puzzle
-Fact; GD_QUANTUM_TOWER_X3       ;Giant's Deep;Tower of Quantum Trials   ; Bottom floor Wall - Read 1st node
-Fact; GD_QUANTUM_TOWER_X4       ;Giant's Deep;Tower of Quantum Trials   ; Bottom floor Wall - Read 2nd node
+Fact; GD_QUANTUM_TOWER_X1       ;Giant's Deep;Tower of Quantum Trials   ; Read the welcome sign before funnel
+Fact; GD_QUANTUM_TOWER_X2       ;Giant's Deep;Tower of Quantum Trials   ; Read the sign of the 2nd puzzle
+Fact; GD_QUANTUM_TOWER_X3       ;Giant's Deep;Tower of Quantum Trials   ; Bottom floor wall - Read 1st node
+Fact; GD_QUANTUM_TOWER_X4       ;Giant's Deep;Tower of Quantum Trials   ; Bottom floor wall - Read 2nd node
 Fact; OPC_SUNKEN_MODULE_X3      ;Giant's Deep;Probe Tracking Module     ; Ash Twin Stone - Read 1st node
 Fact; OPC_SUNKEN_MODULE_X1      ;Giant's Deep;Probe Tracking Module     ; Position 3 - Read Middle Ring
 Fact; OPC_SUNKEN_MODULE_X2      ;Giant's Deep;Probe Tracking Module     ; Position 3 - Read Bottom Ring
@@ -167,7 +167,7 @@ Fact; OPC_EYE_COORDINATES_X1    ;Giant's Deep;Probe Tracking Module     ; Positi
 
 Fact; ORBITAL_PROBE_CANNON_X1   ;Orbital Probe Cannon; Enter the Orbital Probe Cannon
 Fact; ORBITAL_PROBE_CANNON_X2   ;Orbital Probe Cannon;Control Module    ; Launch Module Stone - Read 1st node
-Fact; ORBITAL_PROBE_CANNON_X3   ;Orbital Probe Cannon;Control Module    ; Launch Module Stone - Read 3rd node 3 (up)
+Fact; ORBITAL_PROBE_CANNON_X3   ;Orbital Probe Cannon;Control Module    ; Launch Module Stone - Read 3rd node (up)
 Fact; OPC_INTACT_MODULE_X1      ;Orbital Probe Cannon;Control Module    ; Position 1 - Read any of the 2 rings
 Fact; OPC_INTACT_MODULE_X2      ;Orbital Probe Cannon;Control Module    ; Position 2 - Read the top or bottom ring
 Fact; OPC_BROKEN_MODULE_X1      ;Orbital Probe Cannon;Launch Module     ; Enter the Broken Launch Module
@@ -180,9 +180,9 @@ Fact; DB_FELDSPAR_X3        ;Dark Bramble;Feldspar's Camp   ; Ask Feldspar "Shou
 Fact; DB_FROZEN_JELLYFISH_X1;Dark Bramble;Frozen Jellyfish  ; Listen to the Recording
 --Fact; DB_FROZEN_JELLYFISH_X2;Dark Bramble;Frozen Jellyfish  ; Listen to the Recording--Unnecessary
 Fact; DB_FROZEN_JELLYFISH_X3;Dark Bramble;Frozen Jellyfish  ; Read the note in the Jellyfish
-Fact; DB_ESCAPE_POD_X1      ;Dark Bramble;Escape Pod        ; Upstair Recording - Read page 1
-Fact; DB_ESCAPE_POD_X2      ;Dark Bramble;Escape Pod        ; Upstair Recording - Read page 3
-Fact; DB_ESCAPE_POD_X3      ;Dark Bramble;Escape Pod        ; Downstair Recording - Read page 1
+Fact; DB_ESCAPE_POD_X1      ;Dark Bramble;Escape Pod        ; Upstairs Recording - Read page 1
+Fact; DB_ESCAPE_POD_X2      ;Dark Bramble;Escape Pod        ; Upstairs Recording - Read page 3
+Fact; DB_ESCAPE_POD_X3      ;Dark Bramble;Escape Pod        ; Downstairs Recording - Read page 1
 Fact; DB_NOMAI_GRAVE_X1     ;Dark Bramble;Nomai Grave       ; Recording - Read page 1
 Fact; DB_NOMAI_GRAVE_X2     ;Dark Bramble;Nomai Grave       ; Recording - Read page 2
 Fact; DB_NOMAI_GRAVE_X3     ;Dark Bramble;Nomai Grave       ; Recording - Read page 4
@@ -196,7 +196,7 @@ Fact; DB_VESSEL_X6          ;Dark Bramble;Vessel            ; Recording - Read 1
 
 Fact; QUANTUM_MOON_X1       ;Quantum Moon;Normal QM ; Enter the Quantum Moon
 Fact; QUANTUM_MOON_X2       ;Quantum Moon;Normal QM ; Find Solanum's Body
-Fact; QM_SHRINE_X1          ;Quantum Moon;Normal QM ; Quantum Shrine - Read any of the text
+Fact; QM_SHRINE_X1          ;Quantum Moon;Normal QM ; Quantum Shrine - Read any of the texts
 Fact; QM_SHRINE_X3          ;Quantum Moon;Normal QM ; Quantum Shrine - Read the 1st text
 Fact; QM_SHRINE_X2          ;Quantum Moon;Normal QM ; Quantum Shrine - Read the 2nd text
 Fact; QM_SHRINE_X4          ;Quantum Moon;Normal QM ; Quantum Shrine - Read the 3rd text
@@ -204,7 +204,7 @@ Fact; QM_SIXTH_LOCATION_X1  ;Quantum Moon;6th QM    ; Talk with Solanum
 Fact; QM_SIXTH_LOCATION_X2  ;Quantum Moon;6th QM    ; Explain + Eye (3) or Eye + Me (2) or Eye + QM (5)
 Fact; QM_SIXTH_LOCATION_X3  ;Quantum Moon;6th QM    ; Explain + QM (3) or Identify + QM (2)
 Fact; QM_SIXTH_LOCATION_X4  ;Quantum Moon;6th QM    ; Explain + Eye (2) or Explain + QM (4)
-Fact; QM_SIXTH_LOCATION_X5  ;Quantum Moon;6th QM    ; Eplain + You (3) or Identify + Eye (1) or QM + You (1)
+Fact; QM_SIXTH_LOCATION_X5  ;Quantum Moon;6th QM    ; Explain + You (3) or Identify + Eye (1) or QM + You (1)
 Fact; QM_SIXTH_LOCATION_X6  ;Quantum Moon;6th QM    ; Eye + You (4) or QM + You (2)
 
 Fact; COMET_SHUTTLE_X1  ;Interloper ;Comet's Back   ; Recording outside Shuttle - Read page 1
@@ -244,7 +244,7 @@ Fact; IP_ZONE_3_SECRET_X2       ;The Stranger;Hidden Gorge; Find Secret Area
 Fact; IP_ZONE_3_SECRET_X1       ;The Stranger;Hidden Gorge; Reel Secret (End - 60/60)
 Fact; IP_ZONE_3_ENTRANCE_X1     ;The Stranger;Hidden Gorge; Laboratory  ; Enter the Damaged Laboratory
 Fact; IP_ZONE_3_ENTRANCE_X2     ;The Stranger;Hidden Gorge; Laboratory  ; Vision Successful Lantern Experiment
-Fact; IP_ZONE_3_ENTRANCE_X3     ;The Stranger;Hidden Gorge; Laboratory  ; Reel Lantern Experiment (Lantern Light Up - 80/95)
+Fact; IP_ZONE_3_ENTRANCE_X3     ;The Stranger;Hidden Gorge; Laboratory  ; Reel Lantern Experiment (Lantern Lights Up - 80/95)
 Fact; IP_ZONE_3_LAB_X1          ;The Stranger;Hidden Gorge; Temple      ; Reach the Abandoned Temple
 Fact; IP_ZONE_3_LAB_X3          ;The Stranger;Hidden Gorge; Temple      ; Use the code input Cylinder
 Fact; IP_ZONE_3_LAB_X4          ;The Stranger;Hidden Gorge; Temple      ; Find the Secret Room after entering the correct code
@@ -263,7 +263,7 @@ Fact; IP_DREAM_LAKE_R1          ;The Stranger;Subterranean Lake; Outside - Look 
 Fact; IP_DREAM_LAKE_R2          ;The Stranger;Subterranean Lake; Outside - Watch the Vision
 Fact; IP_DREAM_LAKE_X1          ;The Stranger;Subterranean Lake; Reach Subterranean Lake
 Fact; IP_DREAM_LAKE_X2          ;The Stranger;Subterranean Lake; Attempt to Open the Sealed Sarcophagus
-Fact; IP_ZONE_2_CODE_R1         ;The Stranger;Subterranean Lake; Vision form the Sarcophagus
+Fact; IP_ZONE_2_CODE_R1         ;The Stranger;Subterranean Lake; Vision from the Sarcophagus
 Fact; IP_SARCOPHAGUS_X2         ;The Stranger;Subterranean Lake; Talk to the Prisoner
 Fact; IP_SARCOPHAGUS_X3         ;The Stranger;Subterranean Lake; Vision Prisoner Story
 Fact; IP_SARCOPHAGUS_X4         ;The Stranger;Subterranean Lake; Vision Hearthian Story
@@ -271,7 +271,7 @@ Fact; IP_SARCOPHAGUS_X5         ;The Stranger;Subterranean Lake; Vision Prisoner
 Fact; IP_DREAM_ZONE_1_X1        ;The Stranger;Shrouded Woodlands; Reach Shrouded Woodlands (Trigger house exit)
 Fact; IP_DREAM_ZONE_1_X3        ;The Stranger;Shrouded Woodlands; Find the Bridge to the Wood
 Fact; IP_DREAM_ZONE_1_X2        ;The Stranger;Shrouded Woodlands; Hear the Music in the Wood
-Fact; IP_DREAM_LIBRARY_1_X1     ;The Stranger;Shrouded Woodlands; Archive; Reach Shrouded Woodland's Archive (Trigger elevator shaft)
+Fact; IP_DREAM_LIBRARY_1_X1     ;The Stranger;Shrouded Woodlands; Archive; Reach Shrouded Woodlands' Archive (Trigger elevator shaft)
 Fact; IP_DREAM_LIBRARY_1_X2     ;The Stranger;Shrouded Woodlands; Archive; Open Burned Code
 Fact; IP_DREAM_1_STORY_X1       ;The Stranger;Shrouded Woodlands; Archive; Reel Story 1 (Start - 2/71)
 Fact; IP_DREAM_1_STORY_X2       ;The Stranger;Shrouded Woodlands; Archive; Reel Story 1 (Stranger Construction Complete - 55/71)
@@ -282,14 +282,14 @@ Fact; IP_DREAM_ZONE_2_X3        ;The Stranger;Starlit Cove; Find the Burned Buil
 Fact; IP_DREAM_ZONE_2_X4        ;The Stranger;Starlit Cove; Enter the Tower Room
 Fact; IP_DREAM_LIBRARY_2_X1     ;The Stranger;Starlit Cove; Archive; Reach Starlit Cove's Archive (Trigger elevator shaft)
 Fact; IP_DREAM_LIBRARY_2_X2     ;The Stranger;Starlit Cove; Archive; Open Burned Code
-Fact; IP_DREAM_2_STORY_X1       ;The Stranger;Starlit Cove; Archive; Reel Story 2 (Start 2/99)
-Fact; IP_DREAM_2_STORY_X2       ;The Stranger;Starlit Cove; Archive; Reel Story 2 (Eye blocked 88/99)
-Fact; IP_DREAM_2_RULE_X1        ;The Stranger;Starlit Cove; Archive; Reel Bug Death (Old Elk Lantern Lights Up 80/93)
-Fact; IP_DREAM_2_RULE_X2        ;The Stranger;Starlit Cove; Archive; Reel Bug Alarm (Elk Red Text 75/78)
+Fact; IP_DREAM_2_STORY_X1       ;The Stranger;Starlit Cove; Archive; Reel Story 2 (Start - 2/99)
+Fact; IP_DREAM_2_STORY_X2       ;The Stranger;Starlit Cove; Archive; Reel Story 2 (Eye blocked - 88/99)
+Fact; IP_DREAM_2_RULE_X1        ;The Stranger;Starlit Cove; Archive; Reel Bug Death (Old Elk Lantern Lights Up - 80/93)
+Fact; IP_DREAM_2_RULE_X2        ;The Stranger;Starlit Cove; Archive; Reel Bug Alarm (Elk Red Text - 75/78)
 Fact; IP_DREAM_ZONE_3_X1        ;The Stranger;Endless Canyon; Reach Endless Canyon (Trigger house exit)
 Fact; IP_DREAM_ZONE_3_X2        ;The Stranger;Endless Canyon; Find the Painting at the Bottom of the Lodge
 Fact; IP_DREAM_LIBRARY_3_X1     ;The Stranger;Endless Canyon; Archive; Reach Endless Canyon's Archive (Trigger elevator shaft)
 Fact; IP_DREAM_LIBRARY_3_X2     ;The Stranger;Endless Canyon; Archive; Open Burned Code
-Fact; IP_DREAM_3_STORY_X1       ;The Stranger;Endless Canyon; Archive; Reel Story 3 (Start 2/84)
-Fact; IP_DREAM_3_STORY_X2       ;The Stranger;Endless Canyon; Archive; Reel Story 3 (Finish Building Simulation 53/84)
-Fact; IP_DREAM_3_RULE_X1        ;The Stranger;Endless Canyon; Archive; Reel Bug Matrix (Elk Red Text 28/38)
+Fact; IP_DREAM_3_STORY_X1       ;The Stranger;Endless Canyon; Archive; Reel Story 3 (Start - 2/84)
+Fact; IP_DREAM_3_STORY_X2       ;The Stranger;Endless Canyon; Archive; Reel Story 3 (Finish Building Simulation - 53/84)
+Fact; IP_DREAM_3_RULE_X1        ;The Stranger;Endless Canyon; Archive; Reel Bug Matrix (Elk Red Text - 28/38)

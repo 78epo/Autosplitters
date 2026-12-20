@@ -4,7 +4,7 @@
 
 #`USEFUL CONDITIONS`
 Condition; FLEW_TO_SS;                              Useful; Alpha pilot achievement (Fly to the Sun Station)
-Condition; THERE_IS_BUT_VOID;                       Useful; Die hard achievement (1000 damages healed)
+Condition; THERE_IS_BUT_VOID;                       Useful; You tried achievement (1.1.15 and after) | Die hard achievement (Before 1.1.15)
 Condition; DESTROYED_TIMELINE_LAST_SAVE;            Useful; Destroyed Timeline (can be triggered multiple times)
 Condition; GAME_OVER_LAST_SAVE;                     Useful; Triggered game over
 
@@ -18,8 +18,8 @@ Condition; KILLED_IN_GHOST_MATTER;                  Misc;   Killed in ghost matt
 #`Stranger things`
 Condition; HAS_DOZED_INTO_DREAM_WORLD;              DLC;    Enter Dream World
 Condition; HAS_COMPLETED_DREAM_ZONE_2;              DLC;    Completed Dream Zone 2
-Condition; HIDE_TEMPLE_BASEMENT_ENTRIES;            DLC;    Enter Hidden's george temple basement. Equivalent to Fact IP_ZONE_3_LAB_X4
-Condition; MARK_ON_HUD_TUTORIAL_COMPLETE;           DLC;    Slate Shiplog tutorial Complete (Put a mark on the Stranger in the Shiplog)
+Condition; HIDE_TEMPLE_BASEMENT_ENTRIES;            DLC;    Enter the Hidden Gorge temple basement. Equivalent to Fact IP_ZONE_3_LAB_X4
+Condition; MARK_ON_HUD_TUTORIAL_COMPLETE;           DLC;    Slate's Shiplog tutorial complete (Put a mark on the Stranger in the Shiplog)
 Condition; COMPLETED_SHIPLOG_TUTORIAL;              DLC;    Now Unused? - Supposed to be linked to Slate's Shiplog tutorial
 
 #`Gabbro things`
@@ -37,7 +37,7 @@ Condition; HAS_USED_TRANSLATOR;                     Action; Has used translator 
 
 Condition; HAS_RETRIEVED_PROBE;                     Action; Has retrieved probe
 Condition; HAS_ROTATED_PROBE_CAMERA;                Action; Has rotated camera (at least 3 times)
-Condition; HAS_TAKEN_HANDHELD_SNAPSHOT;             Action; Has taken handeld snapshot
+Condition; HAS_TAKEN_HANDHELD_SNAPSHOT;             Action; Has taken handheld snapshot
 Condition; HAS_TAKEN_MIDAIR_SNAPSHOT;               Action; Has taken midair snapshot
 
 Condition; HAS_PLAYER_LOCKED_ON_MAP;                Action; Locked on while in map view

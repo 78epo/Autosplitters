@@ -1,6 +1,7 @@
 //Download dbgview to see the comments.
 state("OuterWilds") {}
 
+//1.3.1 -Added Anglerfish seed split, improved ATP splits logic, added 1.1.15 compatibility and 1.1.16 hash, fixed typos and mistakes
 //1.3.0 -Added full 100% splits with descriptions + support for custom settings based on CSV files
 //1.2.9 -Scanning quality and mod compatibility improved + now async. onStart, onSplit, onReset implemented
 //1.2.8 -Added an error message when scanning fails. Reworked the facts splits so that they work regardless of the savefile organisation
@@ -30,7 +31,7 @@ startup {
 		print("Timing Method Changed!");
 	}
 
-	vars.name = "Outer Wilds Autosplitter 1.3.0c";
+	vars.name = "Outer Wilds Autosplitter 1.3.1";
 	vars.ver = new string[] {"1.0.7", "1.1.10+", "1.1.12", "1.1.13+", "1.1.15+"};
 	vars.timer = new TimerModel { CurrentState = timer };
 	vars.startupTime = DateTime.Now;
@@ -221,9 +222,9 @@ startup {
 		vars.createSetting("_menuSplit", "Split when quitting back to the menu", "", false);
 		vars.createSetting("_menuReset", "Reset the timer when quitting back to the menu", "", false);
 		vars.createSetting("_menuResetLite", "  ˪ Same but ONLY if you do before splitting", "", true);
-		vars.createSetting("_saveFile", "Auto delete progression while keeping Launch Codes /!\\ OVERWRITE SAVEFILE", "Automatically overwrite your savefile when the timer isn't running to erase everything except the launch codes.\nYOU NEED TO RESET THE TIMER BEFORE QUITTING OUT!\nUse it by clicking \"Resume expedition\"", false);
-		vars.createSetting("_factPrint", "Debug - Update the name of the split on Livesplit when it's triggered by a change in the savefile", "Useful to build your own splits for mods - check website for more info", false);/////
-		vars.createSetting("_forceVersion", "Force the autosplitter to run for a specific game version", "The game need to be restarted\nBe careful, if you select the wrong version it could break the autosplitter", false);
+		vars.createSetting("_saveFile", "Auto delete progression while keeping Launch Codes /!\\ OVERWRITE SAVEFILE", "Automatically overwrite your savefile when the timer isn't running to erase everything except the launch codes.\nYOU NEED TO RESET THE TIMER BEFORE QUITTING OUT!\nUse it by clicking \"Resume Expedition\"", false);
+		vars.createSetting("_factPrint", "Debug - Update the name of the split on LiveSplit when it's triggered by a change in the savefile", "Useful to build your own splits for mods - check website for more info", false);/////
+		vars.createSetting("_forceVersion", "Force the autosplitter to run for a specific game version", "The game needs to be restarted\nBe careful, if you select the wrong version it could break the autosplitter", false);
 			settings.CurrentDefaultParent = "_forceVersion";
 			foreach (string item in vars.ver) {
 				vars.createSetting("_v" + item, "" + item, "", false);
@@ -251,15 +252,15 @@ startup {
 			vars.createSetting("_eyeMap", "Observe the map in the observatory", "", true);
 			vars.createSetting("_eyeInstruments", "Start the 'Instrument Hunt' / Reach the campfire", "", true);
 			settings.CurrentDefaultParent = "DeathSplits";
-			vars.createSetting("_deathHP", "Death from HP loss (campfire, ghost matter, etc...)", "", false);
+			vars.createSetting("_deathHP", "Death from HP loss (campfire, ghost matter, etc.)", "", false);
 			vars.createSetting("_deathImpact", "Death from Impact", "", false);
 			vars.createSetting("_deathOxygen", "Death from Oxygen deprivation (air or water)", "", false);
 			vars.createSetting("_deathSun", "Death from the Sun", "", false);
 			vars.createSetting("_deathSupernova", "Death from the Supernova", "", false);
 			vars.createSetting("_deathFish", "Death from an Anglerfish", "", false);
 			vars.createSetting("_deathCrushed", "Death from being Crushed (rising sand)", "", false);
-			vars.createSetting("_deathElevator", "Death from an elevator", "", false);
-			vars.createSetting("_deathLava", "Death from Lava (hollow's lantern)", "", false);
+			vars.createSetting("_deathElevator", "Death from an Elevator", "", false);
+			vars.createSetting("_deathLava", "Death from Lava (Hollow's Lantern)", "", false);
 			vars.createSetting("_deathDream", "Die in a Dream after dying in real life", "", false);
 			vars.createSetting("_deathDreamExplosion", "Die from the explosion caused by a faulty artifact", "", false);
 			vars.createSetting("_deathBlackHole", "Enter the Black Hole in the ATP", "", false);
@@ -353,7 +354,7 @@ startup {
 					vars.sigCondSplits.Remove(str);
 					if (performSplit) {
 						if (vars.factPrint)
-							timer.CurrentSplit.Name = str + ( str.All(char.IsDigit) ? "- Signal" : " - Condition" );
+							timer.CurrentSplit.Name = str + ( str.All(char.IsDigit) ? " - Signal" : " - Condition" );
 						vars.timer.Split();
 					}
 				}
@@ -420,7 +421,7 @@ init {
 	vars.factPrint = settings["_factPrint"] ? true : false;
 
 	vars.CancelSource = new CancellationTokenSource();
-	//If this is true then it means that the game was launched after Livesplit, so we can give more time to the scanning process
+	//If this is true then it means that the game was launched after LiveSplit, so we can give more time to the scanning process
 	vars.scanningTime = ((DateTime.Now - vars.startupTime).TotalSeconds > 2) ? 50 : 25;
 
 	//Here to access version
@@ -529,18 +530,18 @@ init {
 			if (vars.scanningErrors.Contains("PROFILE"))
 				errorMessage += "-Profile\n";
 			if (vars.scanningErrors.Count >= 4) {
-				errorMessage += "\nIn this case every scan failed, which could mean full incompatibility.\nNote that the autosplitter doesn't work on Windows 7 or below and on the Xbox Launcher version of the game for reasons beyond my control.\nSorry if this impacts you.\n" +
+				errorMessage += "\nIn this case every scan failed, which could mean full incompatibility.\nNote that the autosplitter doesn't work on Windows 7 or on the Xbox Launcher version of the game for reasons beyond my control.\nSorry if this impacts you.\n" +
 				"If you can't fix the issue you can run without the autosplitter, notify us of the issue you are encountering and your runs will be retimed.\n\nYou can contact me (Nepo.) on the Outer Wilds Speedrunning Server.\ndiscord.gg/pW4cqtEqUh\n";
 			} else {
 				errorMessage += "\nNot every scan failed, so it should be possible to fix the issue, try the suggestions listed below.\n" +
-				"\nIf nothing worked, the error could be due to a recent game update or an unknown bug, please contact me (Nepo.) on the Outer Wilds Speedrunning Server.\ndiscord.gg/pW4cqtEqUh\n\n";
+				"\nIf nothing worked, the error could be due to a recent game update or an unknown bug. Please contact me (Nepo.) on the Outer Wilds Speedrunning Server.\ndiscord.gg/pW4cqtEqUh\n\n";
 			}
-			errorMessage += "If you think that the issue was caused by a mod, sharing the list of mods you had installed on the Mod Launcher and the list of failed scans with me could help A LOT, thank you!\n\n________________________\n" +
+			errorMessage += "If you think that the issue was caused by a mod, sharing the list of mods you had installed in the Mod Manager and the list of failed scans with me could help A LOT, thank you!\n\n________________________\n" +
 			"\nHERE IS WHAT YOU CAN DO:\n" +
-			"\nCheck the 'Troubleshooting' part of this link to have all the details:\ngithub.com/sseneca42/Outer-Wilds-Autosplitter\n(Click on 'Website' next to 'Settings' in your splits)\n\n" +
+			"\nCheck the 'Troubleshooting' part of this link to have all the details:\ngithub.com/78epo/Autosplitters/tree/main/Outer%20Wilds\n(Click on 'Website' next to 'Settings' in your splits)\n\n" +
 			"· Once they have been used, mods can impact the scanning process even if they weren't launched.\nYou can verify the integrity of the game files through Steam or create a separate install of the game.\n(check Discord or the link if you need some help)\n" +
-			"· Make sure that Livesplit is up to date. Try to launch Livesplit in Administrator mode or in Windows 8 compatibility mode.\n" +
-			"· The scanning process runs for a set amount of time before giving up and displaying this error, if your game takes a very long time to launch try opening it before you launch Livesplit.\n\n";
+			"· Make sure that LiveSplit is up to date. Try to launch LiveSplit in Administrator mode or in Windows 8 compatibility mode.\n" +
+			"· The scanning process runs for a set amount of time before giving up and displaying this error. If your game takes a very long time to launch try opening it before you launch LiveSplit.\n\n";
 			
 			MessageBox.Show(
 				errorMessage,

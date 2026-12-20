@@ -6,7 +6,7 @@ Any help or suggestion is appreciated!*<br>
 
 ## How to use it?
 
-[Download Livesplit](https://livesplit.org/downloads/)<br>
+[Download LiveSplit](https://livesplit.org/downloads/)<br>
 0 - Right click on LiveSplit -> "Compare Against" -> Choose "Game Time".<br>
 1 - Right click on LiveSplit -> Click on "Edit Splits...".<br>
 2 - Select "Sunblaze" in the `Game Name` field.<br>
@@ -16,7 +16,7 @@ Any help or suggestion is appreciated!*<br>
 <br>
 -Be sure that the timer's "timing method" is "Game Time" in your layout *[Right click on LiveSplit -> Click on "Edit Layout..." -> Click on "Layout Settings" -> Click on the "Timer" tab -> Check "Timing Method"]*<br>
 -Don't forget to edit your splits to match the category you are running and the options you chose.<br>
--When you close Livesplit, you will be asked if you want to save your splits and layout, say YES or you will have to redo them from the beginning.<br>
+-When you close LiveSplit, you will be asked if you want to save your splits and layout, say YES or you will have to redo them from the beginning.<br>
 
 ## Features
 
